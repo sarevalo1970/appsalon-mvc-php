@@ -1,0 +1,77 @@
+@use 'base/variables' as v;
+@use 'base/mixins' as m;
+
+.contenedor-app {
+    @include m.tablet {
+        display:  grid;
+        grid-template-columns: repeat(2, 1fr);
+        min-height: 100vh ;
+    }
+
+    .imagen {
+        height: 20rem;
+        background-image: url(../img/2.jpg);
+        background-size: cover;
+        background-position: center center;
+        @include m.tablet {
+            height: auto;
+        }
+    }
+
+    .app {
+        width: 95%;
+        margin: 0 auto;
+        padding: 3rem 0;
+        @include m.tablet {
+            overflow-y: auto; /* Muestra scroll vertical solo si es necesario */
+            overflow-x: hidden; /* Oculta scroll horizontal */
+        }
+
+    }
+}
+
+
+.barra {
+    margin: v.$separacion 0;
+    p {
+        font-weight: v.$bold;
+    }
+
+
+    @include m.tablet {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .boton {
+            @include m.boton(v.$negro, v.$blanco);
+            margin: 0;
+            border-radius: 1rem;
+            display: inline-flex;
+            align-items: center;   /* centra verticalmente */
+            gap: 0.8rem;           /* espacio entre icono y texto */
+    }
+
+}
+.barra-servicios {
+    margin-bottom: v.$separacion;
+    gap: 2rem;
+
+    @include m.tablet {
+        display: flex;
+        justify-content: space-between;
+    }
+    .boton {
+        display: inline-flex;
+        align-items: center;   /* centra verticalmente */
+        gap: 0.8rem;           /* espacio entre icono y texto */
+        margin: 0 0 1rem 0;
+        border-radius: 1rem;
+    }
+    .boton svg {
+        margin-right: 1rem;
+    }   
+
+
+}
